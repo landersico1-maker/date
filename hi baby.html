@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>hi baby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#2A0509;
+    --card:#3D0B12;
+    --card-border: rgba(201,161,90,0.35);
+    --ink:#F4E9D8;
+    --ink-soft:#D9A9B7;
+    --rose:#C9A15A;
+    --rose-deep:#A97F3B;
+    --lilac:#C9A15A;
+    --lilac-deep:#8A6427;
+    --gold:#C9A15A;
+    --gold-soft:#E8C883;
+    --shadow: 0 20px 50px -18px rgba(0,0,0,0.65);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:
+      radial-gradient(circle at 50% 25%, #6B131C 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #520D14 0%, transparent 50%),
+      var(--paper);
+    font-family:'Nunito', sans-serif;
+    color:var(--ink);
+    overscroll-behavior:none;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  #app{
+    min-height:100dvh;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .drift{
+    position:absolute;
+    font-size:22px;
+    opacity:0.5;
+    animation: floaty 7s ease-in-out infinite;
+    pointer-events:none;
+    user-select:none;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-14px) rotate(8deg); }
+  }
+  .card{
+    width:100%;
+    max-width:380px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:12px;
+    box-shadow: var(--shadow);
+    padding:38px 28px 32px;
+    text-align:center;
+    position:relative;
+    animation: pop-in 0.5s cubic-bezier(.2,.9,.25,1.1);
+  }
+  .card::before{
+    content:'';
+    display:block;
+    width:64px; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 18px;
+  }
+  @keyframes pop-in{
+    from{ opacity:0; transform: translateY(18px) scale(0.96); }
+    to{ opacity:1; transform:none; }
+  }
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  /* ---- Screen 1: the ask ---- */
+  .eyebrow{
+    font-family:'Nunito', sans-serif;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.25em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin:0 0 18px;
+  }
+  .portrait{
+    width:100px; height:100px;
+    border-radius:14px;
+    margin:0 auto 22px;
+    background: linear-gradient(160deg,#5C1019,#33070D);
+    border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:48px;
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,0.5);
+    overflow:hidden;
+  }
+  .portrait img{ width:100%; height:100%; object-fit:cover; }
+  .ask-title{ font-size:26px; line-height:1.35; margin: 0 0 30px; }
+  .ask-title .bloom{ font-size:17px; font-style:normal; }
+  .btn-row{
+    position:relative;
+    height:130px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+  }
+  .btn{
+    border:none;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.04em;
+    border-radius:999px;
+    cursor:pointer;
+    -webkit-appearance:none;
+    touch-action:manipulation;
+  }
+  .btn-yes{
+    width:auto;
+    padding:11px 34px;
+    background: transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    box-shadow: none;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:12px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .btn-yes:active{ transform: scale(0.97); }
+  .btn-no{
+    position:absolute;
+    padding:10px 20px;
+    background: rgba(201,161,90,0.12);
+    border:1px solid var(--card-border);
+    color:var(--ink-soft);
+    top:56px;
+    left:calc(50% - 44px);
+    transition: top 0.35s cubic-bezier(.2,.9,.25,1), left 0.35s cubic-bezier(.2,.9,.25,1);
+    box-shadow: none;
+  }
+  .helper{
+    margin-top:16px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    opacity:0.75;
+  }
+
+  /* ---- Screen 2: caught you ---- */
+  .icon-badge{
+    width:68px; height:68px;
+    border-radius:14px;
+    margin:0 auto 20px;
+    background: linear-gradient(160deg,#5C1019,#33070D);
+    border:1px solid var(--card-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px;
+    box-shadow: 0 10px 22px -10px rgba(0,0,0,0.5);
+  }
+  .p2-title{ font-size:22px; line-height:1.35; margin:0 0 10px; }
+  .p2-sub{ font-size:14px; color:var(--ink-soft); margin:0 0 26px; font-style:normal; }
+  .btn-pink-wide{
+    width:auto; padding:12px 30px;
+    background: transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-soft); border-radius:999px;
+    font-family:'Nunito', sans-serif; font-weight:700; font-size:12px;
+    letter-spacing:0.08em; text-transform:uppercase;
+    box-shadow:none;
+    transition: background 0.2s ease;
+  }
+  .btn-pink-wide:active{ transform: scale(0.97); }
+
+  /* ---- Screen 3: date + time ---- */
+  .p3-icon{ font-size:30px; margin-bottom:14px; }
+  .p3-title{ font-size:21px; margin:0 0 24px; }
+  .field{ text-align:left; margin-bottom:16px; }
+  .field label{
+    display:block; font-size:12.5px; font-weight:700;
+    color:var(--ink-soft); margin-bottom:6px;
+  }
+  .field input, .field select{
+    width:100%; padding:13px 14px;
+    border-radius:10px; border:1px solid var(--card-border);
+    background: rgba(0,0,0,0.2);
+    font-family:'Nunito', sans-serif; font-size:15px; color:var(--ink);
+    -webkit-appearance:none; appearance:none;
+    color-scheme: dark;
+  }
+  .field input:focus, .field select:focus{
+    outline:none; border-color: var(--gold);
+  }
+  .field select option{ background:#3D0B12; color:var(--ink); }
+
+  /* ---- Screen 4: food ---- */
+  .p4-title{ font-size:21px; margin:0 0 4px; }
+  .p4-sub{ font-size:13px; color:var(--ink-soft); margin:0 0 22px; }
+  .food-grid{
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    gap:12px; margin-bottom:6px;
+  }
+  .food-opt{
+    background: rgba(0,0,0,0.2); border:1px solid var(--card-border); border-radius:12px;
+    padding:16px 4px 14px; cursor:pointer; touch-action:manipulation;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .food-opt .emoji{ font-size:26px; display:block; margin-bottom:8px; }
+  .food-opt .label{ font-size:12px; font-weight:700; color:var(--ink-soft); letter-spacing:0.02em; }
+  .food-opt.selected{
+    border-color: var(--gold);
+    background: rgba(201,161,90,0.14);
+    box-shadow: none;
+  }
+  .food-opt.selected .label{ color: var(--gold-soft); }
+
+  /* ---- Screen 5: confirmation ---- */
+  .p5-title{ font-size:22px; line-height:1.4; margin:0 0 12px; }
+  .p5-sub{ font-size:13.5px; color:var(--ink-soft); margin:0 0 18px; line-height:1.5; font-style:normal; }
+  .p5-hearts{ font-size:14px; letter-spacing:6px; margin-bottom:22px; color:var(--gold); }
+  .recap{
+    background: rgba(0,0,0,0.2); border:1px solid var(--card-border); border-radius:10px; padding:14px 16px;
+    font-size:12.5px; color:var(--ink-soft); text-align:left;
+    margin-bottom:20px; line-height:1.8;
+  }
+  .recap b{ color:var(--gold-soft); font-weight:700; }
+
+  /* ---- Screen 6: it's a date ---- */
+  .p6{ padding-top:6px; }
+  .p6-emoji{ font-size:40px; margin-bottom:10px; }
+  .p6-title{ font-size:26px; margin:0 0 8px; }
+  .p6-sub{ font-size:13.5px; color:var(--ink-soft); font-style:normal; }
+
+  .heart-fall{
+    position:fixed; top:-30px; font-size:18px;
+    animation: fall linear forwards;
+    pointer-events:none; z-index:5;
+    color:var(--gold);
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(200deg); opacity:0.15; }
+  }
+
+  .fine-print{
+    margin-top:18px; font-size:11px; color:var(--ink-soft); opacity:0.6;
+  }
+
+  /* ---- Photo pop-up (shows for ~5s after accepting) ---- */
+  .photo-overlay{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(15,2,4,0.88);
+    z-index:20;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.5s ease;
+  }
+  .photo-overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .photo-card{
+    width: min(95vw, 900px);
+    max-height: 90vh;
+
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7);
+    transform: scale(0.94);
+    transition: transform 0.5s ease;
+    background: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  .photo-card img{
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    display: block;
+}
+  .photo-card .photo-fallback{
+    font-size:40px; color:var(--gold-soft); opacity:0.6;
+  }
+
+  /* ---- Screen 6: try-again button styled as plain text link ---- */
+  .btn-reset{
+    display:inline-block;
+    background:none; border:none;
+    font-family:'Nunito', sans-serif;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-decoration-color: var(--card-border);
+    text-underline-offset:4px;
+    cursor:pointer;
+    padding:4px;
+    -webkit-appearance:none;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <span class="drift" style="top:8%; left:10%; color:var(--gold); font-size:12px;">✦</span>
+  <span class="drift" style="top:16%; right:8%; animation-delay:1.2s; color:var(--ink-soft); font-size:16px;">♥</span>
+  <span class="drift" style="bottom:10%; left:12%; animation-delay:2.4s; color:var(--gold); font-size:10px;">✦</span>
+  <span class="drift" style="bottom:18%; right:10%; animation-delay:3.1s; color:var(--ink-soft); font-size:14px;">♥</span>
+
+  <!-- Screen 1 -->
+  <div class="card screen active" id="screen-1">
+    <p class="eyebrow">Friday is For you Day</p>
+    <div class="portrait">♥</div>
+    <h1 class="ask-title">Will you go on a date <span class="bloom">♥</span><br/>with me?</h1>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="btn-yes">YES ♥</button>
+      <button class="btn btn-no" id="btn-no">no</button>
+    </div>
+    <p class="helper">(psst, i love you)</p>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="card screen" id="screen-2">
+    <div class="icon-badge">♥</div>
+    <h2 class="p2-title">YES????? 😭</h2>
+    <p class="p2-sub">Hindi mo mapindot yung No button noh ;p </p>
+    <button class="btn-pink-wide" id="btn-continue-2">okay okay! →</button>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="card screen" id="screen-3">
+    <div class="p3-icon">📅</div>
+    <h2 class="p3-title">Choose Fridaay</h2>
+    <div class="field">
+      <label for="pick-day">Pick a Day 🗓️</label>
+      <input type="date" id="pick-day" />
+    </div>
+    <div class="field">
+      <label for="pick-time">What Time? 🕐</label>
+      <select id="pick-time">
+        <option value="">Select a time...</option>
+        <option>6:00 PM</option>
+		<option>7:00 PM</option>
+        <option>8:00 PM</option>
+      </select>
+    </div>
+    <button class="btn-pink-wide" id="btn-set-date">set the date! ♥</button>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="card screen" id="screen-4">
+    <h2 class="p4-title">What are you feeling mahal? 🍽️</h2>
+    <p class="p4-sub">pili ka ng gusto moo</p>
+    <div class="food-grid">
+      <div class="food-opt" data-food="McDo"><span class="emoji">🍟</span><span class="label">McDo</span></div>
+      <div class="food-opt" data-food="Jollibee"><span class="emoji">🍗</span><span class="label">Jollibee</span></div>
+      <div class="food-opt" data-food="Coffee"><span class="emoji">☕</span><span class="label">Coffee</span></div>
+    </div>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="card screen" id="screen-5">
+    <h2 class="p5-title">Friday our Day.<br/>be ready by 6, I'm coming to get you 🏍️</h2>
+    <div class="p5-hearts">♥ ♥ ♥ ♥ ♥</div>
+    <div class="recap" id="recap-box"></div>
+    <button class="btn-pink-wide" id="btn-accept">ok I accept 💌</button>
+  </div>
+
+  <!-- Screen 6 -->
+  <div class="card screen p6" id="screen-6">
+    <div class="p6-emoji">🥂</div>
+    <h2 class="p6-title">It's not fate, It's a date.</h2>
+    <button class="btn-pink-wide" id="btn-reset">
+    Go Get Ready ❤️
+</button>
+
+<p class="fine-print">
+    I'll see you soon.
+</p>
+  </div>
+
+</div>
+
+<!-- Photo pop-up, shown briefly right after accepting -->
+<div class="photo-overlay" id="photo-overlay">
+  <div class="photo-card">
+    <img src="batman.jpg.jpg"
+         alt="Our photo"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+    <span class="photo-fallback" style="display:none;">🖼️</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var state = { date:'', time:'', food:'' };
+
+  function show(id){
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ---- Screen 1: fleeing NO button ----
+  var noBtn = document.getElementById('btn-no');
+  var btnRow = document.querySelector('.btn-row');
+  var dodging = false;
+
+  function dodge(){
+    if(dodging) return;
+    dodging = true;
+    var rowW = btnRow.clientWidth;
+    var rowH = btnRow.clientHeight;
+    var btnW = noBtn.offsetWidth;
+    var btnH = noBtn.offsetHeight;
+    var maxLeft = Math.max(rowW - btnW - 4, 4);
+    var maxTop = Math.max(rowH - btnH - 4, 4);
+    var newLeft = Math.random() * maxLeft;
+    var newTop = Math.random() * maxTop;
+    noBtn.style.left = newLeft + 'px';
+    noBtn.style.top = newTop + 'px';
+    // matches the CSS transition duration below, so a new dodge
+    // can't fire mid-animation and cause stutter
+    setTimeout(function(){ dodging = false; }, 360);
+  }
+
+  // desktop: dodge on hover/mousemove near (single check, throttled by "dodging" lock)
+  noBtn.addEventListener('mouseenter', dodge);
+  document.addEventListener('mousemove', function(e){
+    var rect = noBtn.getBoundingClientRect();
+    var cx = rect.left + rect.width/2;
+    var cy = rect.top + rect.height/2;
+    var dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if(dist < 80) dodge();
+  });
+
+  // mobile: dodge the instant a touch lands on it, before it can register as a tap
+  noBtn.addEventListener('touchstart', function(e){
+    e.preventDefault();
+    dodge();
+  }, { passive:false });
+
+  // ---- Screen 1 -> 2 ----
+  document.getElementById('btn-yes').addEventListener('click', function(){
+    show('screen-2');
+  });
+
+  // ---- Screen 2 -> 3 ----
+  document.getElementById('btn-continue-2').addEventListener('click', function(){
+    show('screen-3');
+  });
+
+  // ---- Screen 3 -> 4 ----
+  document.getElementById('btn-set-date').addEventListener('click', function(){
+    var day = document.getElementById('pick-day').value;
+    var time = document.getElementById('pick-time').value;
+    if(!day || !time){
+      var field = !day ? document.getElementById('pick-day') : document.getElementById('pick-time');
+      field.style.borderColor = '#E8628C';
+      field.focus();
+      return;
+    }
+    state.date = day;
+    state.time = time;
+    show('screen-4');
+  });
+
+  // ---- Screen 4 -> 5 ----
+  document.querySelectorAll('.food-opt').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      document.querySelectorAll('.food-opt').forEach(function(o){ o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      state.food = opt.getAttribute('data-food');
+      var d = new Date(state.date + 'T00:00:00');
+      var dateStr = isNaN(d.getTime()) ? state.date : d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+      document.getElementById('recap-box').innerHTML =
+        '<b>Day:</b> ' + dateStr + '<br/>' +
+        '<b>Time:</b> ' + state.time + '<br/>' +
+        '<b>Food:</b> ' + state.food;
+      setTimeout(function(){ show('screen-5'); }, 450);
+    });
+  });
+
+  // ---- Screen 5 -> photo pop-up (5s) -> 6, with falling hearts ----
+  var photoOverlay = document.getElementById('photo-overlay');
+  document.getElementById('btn-accept').addEventListener('click', function(){
+    spawnHearts();
+    setTimeout(function(){
+      photoOverlay.classList.add('show');
+      setTimeout(function(){
+        photoOverlay.classList.remove('show');
+        setTimeout(function(){ show('screen-6'); }, 500); // wait for fade-out to finish
+      }, 5000);
+    }, 700);
+  });
+
+  // ---- Screen 6: try again -> back to the start ----
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    state = { date:'', time:'', food:'' };
+    document.getElementById('pick-day').value = '';
+    document.getElementById('pick-time').value = '';
+    document.querySelectorAll('.food-opt').forEach(function(o){ o.classList.remove('selected'); });
+    document.getElementById('recap-box').innerHTML = '';
+    noBtn.style.top = '56px';
+    noBtn.style.left = 'calc(50% - 44px)';
+    show('screen-1');
+  });
+
+  function spawnHearts(){
+    var emojis = ['💗','💕','♥','💖'];
+    for(var i=0; i<22; i++){
+      (function(i){
+        setTimeout(function(){
+          var h = document.createElement('div');
+          h.className = 'heart-fall';
+          h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+          h.style.left = (Math.random()*100) + 'vw';
+          h.style.fontSize = (14 + Math.random()*16) + 'px';
+          h.style.animationDuration = (2.2 + Math.random()*1.6) + 's';
+          document.body.appendChild(h);
+          setTimeout(function(){ h.remove(); }, 4200);
+        }, i*70);
+      })(i);
+    }
+  }
+})();
+</script>
+</body>
+</html>
